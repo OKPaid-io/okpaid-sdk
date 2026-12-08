@@ -124,6 +124,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/organizations/{orgId}/settings/units": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a custom quantity unit to organization settings */
+        post: operations["post_api_v1_organizations__orgId__settings_units"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/organizations/{orgId}/settings/onboarding": {
         parameters: {
             query?: never;
@@ -325,7 +342,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List sales (latest 100) */
+        /** List sales (paged, filterable) with org-wide receipt totals */
         get: operations["get_api_v1_organizations__orgId__sales"];
         put?: never;
         /** Create a sale (stock decremented, invoice counted) */
@@ -362,6 +379,23 @@ export interface paths {
         };
         /** Export sales report as CSV (text/csv response) */
         get: operations["get_api_v1_organizations__orgId__sales_reports_export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{orgId}/sales/reports/profit-loss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Profit and loss for a date range, with the previous equal-length period alongside */
+        get: operations["get_api_v1_organizations__orgId__sales_reports_profit_loss"];
         put?: never;
         post?: never;
         delete?: never;
@@ -430,6 +464,23 @@ export interface paths {
         };
         /** Top 10 products by revenue for a date range */
         get: operations["get_api_v1_organizations__orgId__analytics_top_products"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{orgId}/analytics/customer-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Completed sales, revenue and new customers per customer source for a date range */
+        get: operations["get_api_v1_organizations__orgId__analytics_customer_sources"];
         put?: never;
         post?: never;
         delete?: never;
@@ -841,6 +892,23 @@ export interface paths {
         post?: never;
         /** Delete a customer */
         delete: operations["delete_api_v1_organizations__orgId__customers__customerId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/organizations/{orgId}/customers/quick": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Quick-add a customer by phone; returns the existing customer when the phone is already on file */
+        post: operations["post_api_v1_organizations__orgId__customers_quick"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -2211,6 +2279,13 @@ export interface operations {
                             email: string | null;
                             phone: string | null;
                             website: string | null;
+                            socialLinks: {
+                                telegram?: string | null;
+                                facebook?: string | null;
+                                instagram?: string | null;
+                                tiktok?: string | null;
+                                whatsapp?: string | null;
+                            };
                             address: string | null;
                             city: string | null;
                             state: string | null;
@@ -2219,6 +2294,9 @@ export interface operations {
                             invoicePrefix: string | null;
                             invoiceFooter: string | null;
                             invoiceTerms: string | null;
+                            /** @enum {string} */
+                            invoiceTheme: "modern" | "old_school";
+                            showPoweredBy: boolean;
                             currency: string | null;
                             timezone: string | null;
                             dateFormat: string | null;
@@ -2228,9 +2306,11 @@ export interface operations {
                             receiptCurrencyMode: "dual" | "primary" | "secondary";
                             secondaryCurrency: string | null;
                             barcodeFieldsConfig: unknown;
+                            customUnits: string[];
                             apiKeysEnabled: boolean;
                             returnWindowDays: number;
                             returnRequiresApproval: boolean;
+                            taxRate: string;
                             reportEnabled: boolean;
                             reportHour: number | null;
                             billingBankAccounts: {
@@ -2305,6 +2385,13 @@ export interface operations {
                     email?: ("" | string) | null;
                     phone?: string | null;
                     website?: ("" | string) | null;
+                    socialLinks?: {
+                        telegram?: string | null;
+                        facebook?: string | null;
+                        instagram?: string | null;
+                        tiktok?: string | null;
+                        whatsapp?: string | null;
+                    } | null;
                     address?: string | null;
                     city?: string | null;
                     state?: string | null;
@@ -2313,6 +2400,9 @@ export interface operations {
                     invoicePrefix?: string | null;
                     invoiceFooter?: string | null;
                     invoiceTerms?: string | null;
+                    /** @enum {string} */
+                    invoiceTheme?: "modern" | "old_school";
+                    showPoweredBy?: boolean;
                     billingBankAccounts?: {
                         bank: string;
                         accountNumber: string;
@@ -2320,6 +2410,8 @@ export interface operations {
                     billingSupportEmail?: ("" | string) | null;
                     returnWindowDays?: number | null;
                     returnRequiresApproval?: boolean | null;
+                    taxRate?: string | null;
+                    customUnits?: string[] | null;
                     reportEnabled?: boolean | null;
                     reportHour?: number | null;
                     currency?: string | null;
@@ -2355,6 +2447,13 @@ export interface operations {
                             email: string | null;
                             phone: string | null;
                             website: string | null;
+                            socialLinks: {
+                                telegram?: string | null;
+                                facebook?: string | null;
+                                instagram?: string | null;
+                                tiktok?: string | null;
+                                whatsapp?: string | null;
+                            };
                             address: string | null;
                             city: string | null;
                             state: string | null;
@@ -2363,6 +2462,9 @@ export interface operations {
                             invoicePrefix: string | null;
                             invoiceFooter: string | null;
                             invoiceTerms: string | null;
+                            /** @enum {string} */
+                            invoiceTheme: "modern" | "old_school";
+                            showPoweredBy: boolean;
                             currency: string | null;
                             timezone: string | null;
                             dateFormat: string | null;
@@ -2372,9 +2474,11 @@ export interface operations {
                             receiptCurrencyMode: "dual" | "primary" | "secondary";
                             secondaryCurrency: string | null;
                             barcodeFieldsConfig: unknown;
+                            customUnits: string[];
                             apiKeysEnabled: boolean;
                             returnWindowDays: number;
                             returnRequiresApproval: boolean;
+                            taxRate: string;
                             reportEnabled: boolean;
                             reportHour: number | null;
                             billingBankAccounts: {
@@ -2444,6 +2548,73 @@ export interface operations {
             };
         };
     };
+    post_api_v1_organizations__orgId__settings_units: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orgId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    unit: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 200 OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        customUnits: string[];
+                    };
+                };
+            };
+            /** @description 400 Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: false;
+                        error: unknown;
+                    } | {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 401 Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 403 Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+        };
+    };
     put_api_v1_organizations__orgId__settings_onboarding: {
         parameters: {
             query?: never;
@@ -2481,6 +2652,13 @@ export interface operations {
                             email: string | null;
                             phone: string | null;
                             website: string | null;
+                            socialLinks: {
+                                telegram?: string | null;
+                                facebook?: string | null;
+                                instagram?: string | null;
+                                tiktok?: string | null;
+                                whatsapp?: string | null;
+                            };
                             address: string | null;
                             city: string | null;
                             state: string | null;
@@ -2489,6 +2667,9 @@ export interface operations {
                             invoicePrefix: string | null;
                             invoiceFooter: string | null;
                             invoiceTerms: string | null;
+                            /** @enum {string} */
+                            invoiceTheme: "modern" | "old_school";
+                            showPoweredBy: boolean;
                             currency: string | null;
                             timezone: string | null;
                             dateFormat: string | null;
@@ -2498,9 +2679,11 @@ export interface operations {
                             receiptCurrencyMode: "dual" | "primary" | "secondary";
                             secondaryCurrency: string | null;
                             barcodeFieldsConfig: unknown;
+                            customUnits: string[];
                             apiKeysEnabled: boolean;
                             returnWindowDays: number;
                             returnRequiresApproval: boolean;
+                            taxRate: string;
                             reportEnabled: boolean;
                             reportHour: number | null;
                             billingBankAccounts: {
@@ -3922,7 +4105,16 @@ export interface operations {
     };
     get_api_v1_organizations__orgId__sales: {
         parameters: {
-            query?: never;
+            query?: {
+                limit?: number;
+                offset?: number;
+                q?: string;
+                status?: "pending" | "completed" | "pending_refund" | "refunded";
+                sort?: "createdAt" | "updatedAt" | "receiptNumber" | "paymentStatus";
+                direction?: "asc" | "desc";
+                from?: string;
+                to?: string;
+            };
             header?: never;
             path: {
                 orgId: string;
@@ -3951,9 +4143,33 @@ export interface operations {
                             paymentStatus: "pending" | "completed" | "pending_refund" | "refunded";
                             cashReceived: string | null;
                             customerName: string | null;
+                            source: string | null;
                             createdAt: string;
                             updatedAt: string;
+                            itemCount: number;
+                            itemNames: string[];
                         }[];
+                        total: number;
+                        summary: {
+                            totalOrders: number;
+                            completedOrders: number;
+                            completedRevenue: string;
+                            pendingOrders: number;
+                            pendingAmount: string;
+                        };
+                    };
+                };
+            };
+            /** @description 400 Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: false;
+                        error: unknown;
                     };
                 };
             };
@@ -4013,6 +4229,9 @@ export interface operations {
                     notes?: string;
                     customerName?: string;
                     customerPhone?: string;
+                    customerId?: string;
+                    /** @enum {string} */
+                    source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other";
                     /** Format: date-time */
                     occurredAt?: string;
                     /** Format: date-time */
@@ -4022,6 +4241,7 @@ export interface operations {
                         productName: string;
                         productBarcode?: string;
                         quantity: number;
+                        unit?: string | null;
                         unitPrice: string;
                         discount?: string;
                     }[];
@@ -4263,6 +4483,119 @@ export interface operations {
             };
         };
     };
+    get_api_v1_organizations__orgId__sales_reports_profit_loss: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path: {
+                orgId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 200 OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        report: {
+                            period: {
+                                from: string;
+                                to: string;
+                            };
+                            previousPeriod: {
+                                from: string;
+                                to: string;
+                            };
+                            current: {
+                                grossSales: string;
+                                discounts: string;
+                                returns: string;
+                                netSales: string;
+                                completedSales: string;
+                                taxCollected: string;
+                                transactions: number;
+                                completedTransactions: number;
+                                refundedTransactions: number;
+                                itemsSold: number;
+                                tenders: {
+                                    paymentMethod: string;
+                                    grossSales: string;
+                                    taxCollected: string;
+                                }[];
+                                cogs: string;
+                                grossProfit: string;
+                                operatingExpenses: string;
+                                netProfit: string;
+                            };
+                            previous: {
+                                grossSales: string;
+                                discounts: string;
+                                returns: string;
+                                netSales: string;
+                                completedSales: string;
+                                taxCollected: string;
+                                transactions: number;
+                                completedTransactions: number;
+                                refundedTransactions: number;
+                                itemsSold: number;
+                                tenders: {
+                                    paymentMethod: string;
+                                    grossSales: string;
+                                    taxCollected: string;
+                                }[];
+                                cogs: string;
+                                grossProfit: string;
+                                operatingExpenses: string;
+                                netProfit: string;
+                            };
+                        };
+                    };
+                };
+            };
+            /** @description 400 Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: false;
+                        error: unknown;
+                    };
+                };
+            };
+            /** @description 401 Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 403 Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+        };
+    };
     get_api_v1_organizations__orgId__sales__saleId: {
         parameters: {
             query?: never;
@@ -4295,6 +4628,7 @@ export interface operations {
                             paymentStatus: "pending" | "completed" | "pending_refund" | "refunded";
                             cashReceived: string | null;
                             customerName: string | null;
+                            source: string | null;
                             createdAt: string;
                             updatedAt: string;
                             organizationId: string;
@@ -4310,6 +4644,7 @@ export interface operations {
                             holdExpiresAt: string | null;
                             notes: string | null;
                             customerPhone: string | null;
+                            customerId: string | null;
                             items: {
                                 id: string;
                                 saleId: string;
@@ -4317,6 +4652,7 @@ export interface operations {
                                 productName: string;
                                 productBarcode: string | null;
                                 quantity: number;
+                                unit: string | null;
                                 unitPrice: string;
                                 discount: string;
                                 total: string;
@@ -4416,6 +4752,7 @@ export interface operations {
                             paymentStatus: "pending" | "completed" | "pending_refund" | "refunded";
                             cashReceived: string | null;
                             customerName: string | null;
+                            source: string | null;
                             createdAt: string;
                             updatedAt: string;
                             organizationId: string;
@@ -4431,6 +4768,7 @@ export interface operations {
                             holdExpiresAt: string | null;
                             notes: string | null;
                             customerPhone: string | null;
+                            customerId: string | null;
                         };
                     };
                 };
@@ -4575,6 +4913,74 @@ export interface operations {
                             productName: string;
                             totalQuantity: number;
                             totalRevenue: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description 400 Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: false;
+                        error: unknown;
+                    };
+                };
+            };
+            /** @description 401 Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 403 Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+        };
+    };
+    get_api_v1_organizations__orgId__analytics_customer_sources: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path: {
+                orgId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 200 OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sources: {
+                            /** @enum {string} */
+                            source: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | "unknown";
+                            salesCount: number;
+                            revenue: string;
+                            newCustomers: number;
                         }[];
                     };
                 };
@@ -4922,6 +5328,9 @@ export interface operations {
                             notes?: string;
                             customerName?: string;
                             customerPhone?: string;
+                            customerId?: string;
+                            /** @enum {string} */
+                            source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other";
                             /** Format: date-time */
                             occurredAt?: string;
                             /** Format: date-time */
@@ -4931,6 +5340,7 @@ export interface operations {
                                 productName: string;
                                 productBarcode?: string;
                                 quantity: number;
+                                unit?: string | null;
                                 unitPrice: string;
                                 discount?: string;
                             }[];
@@ -5255,6 +5665,8 @@ export interface operations {
                             isActive: boolean;
                             createdAt: string;
                             updatedAt: string;
+                            variantCount: number;
+                            lowStockVariantCount: number;
                         }[];
                     };
                 };
@@ -5326,7 +5738,8 @@ export interface operations {
                     stockQuantity?: number;
                     lowStockThreshold?: number;
                     unit?: string;
-                    image?: string;
+                    image?: string | null;
+                    imageIds?: string[];
                     brand?: string;
                     isActive?: boolean;
                     dataSource?: string;
@@ -5607,6 +6020,8 @@ export interface operations {
                             dataSource: string | null;
                             dataSourceId: string | null;
                             extendedAttributes: unknown;
+                            variantCount: number;
+                            lowStockVariantCount: number;
                             variants: {
                                 id: string;
                                 barcode: string | null;
@@ -5635,6 +6050,12 @@ export interface operations {
                                 dataSource: string | null;
                                 dataSourceId: string | null;
                                 extendedAttributes: unknown;
+                            }[];
+                            images: {
+                                id: string;
+                                url: string;
+                                r2Key: string;
+                                createdAt: string;
                             }[];
                         };
                     };
@@ -5719,7 +6140,8 @@ export interface operations {
                     stockQuantity?: number;
                     lowStockThreshold?: number;
                     unit?: string;
-                    image?: string;
+                    image?: string | null;
+                    imageIds?: string[];
                     brand?: string;
                     isActive?: boolean;
                     dataSource?: string;
@@ -7227,6 +7649,7 @@ export interface operations {
             query?: {
                 email?: string;
                 phone?: string;
+                source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | "unknown";
                 limit?: number;
                 offset?: number;
             };
@@ -7255,6 +7678,8 @@ export interface operations {
                             city: string | null;
                             country: string | null;
                             notes: string | null;
+                            /** @enum {string|null} */
+                            source: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | null;
                             createdAt: string;
                             updatedAt: string;
                         }[];
@@ -7317,6 +7742,8 @@ export interface operations {
                     city?: string;
                     country?: string;
                     notes?: string;
+                    /** @enum {string} */
+                    source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other";
                 };
             };
         };
@@ -7400,6 +7827,8 @@ export interface operations {
                             city: string | null;
                             country: string | null;
                             notes: string | null;
+                            /** @enum {string|null} */
+                            source: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | null;
                             createdAt: string;
                             updatedAt: string;
                         };
@@ -7474,6 +7903,8 @@ export interface operations {
                     city?: string;
                     country?: string;
                     notes?: string;
+                    /** @enum {string|null} */
+                    source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | null;
                 };
             };
         };
@@ -7608,6 +8039,119 @@ export interface operations {
             };
         };
     };
+    post_api_v1_organizations__orgId__customers_quick: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                orgId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    phone: string;
+                    name?: string;
+                    /** @enum {string} */
+                    source?: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other";
+                };
+            };
+        };
+        responses: {
+            /** @description 200 OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        customer: {
+                            id: string;
+                            organizationId: string;
+                            name: string;
+                            email: string | null;
+                            phone: string | null;
+                            address: string | null;
+                            city: string | null;
+                            country: string | null;
+                            notes: string | null;
+                            /** @enum {string|null} */
+                            source: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | null;
+                            createdAt: string;
+                            updatedAt: string;
+                        };
+                        /** @enum {boolean} */
+                        existing: true;
+                    };
+                };
+            };
+            /** @description 201 Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        customer: {
+                            id: string;
+                            organizationId: string;
+                            name: string;
+                            email: string | null;
+                            phone: string | null;
+                            address: string | null;
+                            city: string | null;
+                            country: string | null;
+                            notes: string | null;
+                            /** @enum {string|null} */
+                            source: "walk_in" | "facebook" | "instagram" | "telegram" | "tiktok" | "phone" | "referral" | "other" | null;
+                            createdAt: string;
+                            updatedAt: string;
+                        };
+                        /** @enum {boolean} */
+                        existing: false;
+                    };
+                };
+            };
+            /** @description 400 Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {boolean} */
+                        success: false;
+                        error: unknown;
+                    } | {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 401 Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 403 Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+        };
+    };
     get_api_v1_organizations__orgId__expenses: {
         parameters: {
             query?: {
@@ -7636,6 +8180,7 @@ export interface operations {
                             organizationId: string;
                             category: string;
                             amount: string;
+                            paymentMethod: string;
                             expenseDate: string;
                             payee: string | null;
                             description: string | null;
@@ -7700,6 +8245,11 @@ export interface operations {
                     /** @enum {string} */
                     category: "utilities" | "salaries" | "rent" | "supplies" | "marketing" | "maintenance" | "taxes" | "other";
                     amount: string;
+                    /**
+                     * @default cash
+                     * @enum {string}
+                     */
+                    paymentMethod?: "cash" | "card" | "bank_transfer" | "mobile_payment" | "other" | "khqr";
                     expenseDate: string;
                     payee?: string;
                     description?: string;
@@ -7717,6 +8267,7 @@ export interface operations {
                     "application/json": {
                         expense: {
                             id: string;
+                            paymentMethod: string;
                         };
                     };
                 };
@@ -7763,6 +8314,7 @@ export interface operations {
             query?: {
                 from?: string;
                 to?: string;
+                excludeStockReceipts?: "true" | "false";
             };
             header?: never;
             path: {
@@ -7851,10 +8403,12 @@ export interface operations {
                             organizationId: string;
                             category: string;
                             amount: string;
+                            paymentMethod: string;
                             payee: string | null;
                             description: string | null;
                             frequency: string;
                             nextDueDate: string;
+                            anchorDay: number | null;
                             endDate: string | null;
                             isActive: boolean;
                             createdById: string | null;
@@ -7916,6 +8470,11 @@ export interface operations {
                     /** @enum {string} */
                     category: "utilities" | "salaries" | "rent" | "supplies" | "marketing" | "maintenance" | "taxes" | "other";
                     amount: string;
+                    /**
+                     * @default cash
+                     * @enum {string}
+                     */
+                    paymentMethod?: "cash" | "card" | "bank_transfer" | "mobile_payment" | "other" | "khqr";
                     payee?: string;
                     description?: string;
                     /** @enum {string} */
@@ -7935,6 +8494,7 @@ export interface operations {
                     "application/json": {
                         recurringExpense: {
                             id: string;
+                            paymentMethod: string;
                         };
                     };
                 };
@@ -8000,10 +8560,12 @@ export interface operations {
                             organizationId: string;
                             category: string;
                             amount: string;
+                            paymentMethod: string;
                             payee: string | null;
                             description: string | null;
                             frequency: string;
                             nextDueDate: string;
+                            anchorDay: number | null;
                             endDate: string | null;
                             isActive: boolean;
                             createdById: string | null;
@@ -8148,6 +8710,11 @@ export interface operations {
                     /** @enum {string} */
                     category?: "utilities" | "salaries" | "rent" | "supplies" | "marketing" | "maintenance" | "taxes" | "other";
                     amount?: string;
+                    /**
+                     * @default cash
+                     * @enum {string}
+                     */
+                    paymentMethod?: "cash" | "card" | "bank_transfer" | "mobile_payment" | "other" | "khqr";
                     payee?: string;
                     description?: string;
                     /** @enum {string} */
@@ -8241,6 +8808,7 @@ export interface operations {
                             organizationId: string;
                             category: string;
                             amount: string;
+                            paymentMethod: string;
                             expenseDate: string;
                             payee: string | null;
                             description: string | null;
@@ -8388,6 +8956,11 @@ export interface operations {
                     /** @enum {string} */
                     category?: "utilities" | "salaries" | "rent" | "supplies" | "marketing" | "maintenance" | "taxes" | "other";
                     amount?: string;
+                    /**
+                     * @default cash
+                     * @enum {string}
+                     */
+                    paymentMethod?: "cash" | "card" | "bank_transfer" | "mobile_payment" | "other" | "khqr";
                     expenseDate?: string;
                     payee?: string;
                     description?: string;
@@ -8863,7 +9436,7 @@ export interface operations {
                             /** @enum {string} */
                             action: "create" | "update" | "delete";
                             /** @enum {string} */
-                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt";
+                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt" | "role";
                             resourceId?: string;
                             resourceName?: string;
                             oldValues?: {
@@ -8955,7 +9528,7 @@ export interface operations {
                             /** @enum {string} */
                             action: "create" | "update" | "delete";
                             /** @enum {string} */
-                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt";
+                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt" | "role";
                             resourceId?: string;
                             resourceName?: string;
                             oldValues?: {
@@ -9044,7 +9617,7 @@ export interface operations {
                             /** @enum {string} */
                             action: "create" | "update" | "delete";
                             /** @enum {string} */
-                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt";
+                            resource: "product" | "promotion" | "sale" | "customer" | "supplier" | "organization" | "member" | "api_key" | "kiosk_session" | "kiosk_display" | "held_sale" | "kiosk_settings" | "kiosk_banner" | "image" | "return" | "staff_pin" | "stock_receipt" | "role";
                             resourceId?: string;
                             resourceName?: string;
                             oldValues?: {
@@ -10419,6 +10992,8 @@ export interface operations {
                         subtotal: string;
                         taxAmount: string;
                         discountAmount: string;
+                        cartDiscountAmount?: string;
+                        promoDiscountAmount?: string;
                         total: string;
                     };
                     customerName?: string;
@@ -12069,6 +12644,7 @@ export interface operations {
                             changeGivenPrimary: string;
                             cashReceivedSecondary: string;
                             changeGivenSecondary: string;
+                            refunds: string;
                             expectedCash: string;
                             expectedCashSecondary: string | null;
                             overShort: string | null;
@@ -12177,6 +12753,7 @@ export interface operations {
                             changeGivenPrimary: string;
                             cashReceivedSecondary: string;
                             changeGivenSecondary: string;
+                            refunds: string;
                             expectedCash: string;
                             expectedCashSecondary: string | null;
                             overShort: string | null;
@@ -13431,6 +14008,39 @@ export interface operations {
                     };
                 };
             };
+            /** @description 409 Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 502 Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 503 Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
         };
     };
     post_api_v1_subscriptions__orgId__subscription_reactivate: {
@@ -13504,6 +14114,39 @@ export interface operations {
             };
             /** @description 404 Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 409 Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 502 Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: string;
+                    };
+                };
+            };
+            /** @description 503 Service Unavailable */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };
